@@ -38,3 +38,6 @@ next-env.d.ts
 
 # pnpm
 pnpm-workspace.yaml
+
+# npm
+package-lock.json
