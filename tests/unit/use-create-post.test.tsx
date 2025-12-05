@@ -2,10 +2,6 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useCreatePost } from "@/features/posts/hooks";
 
-// Mock the fetch function for the API calls
-const mockFetch = jest.fn();
-global.fetch = mockFetch;
-
 const createWrapper = () => {
   const queryClient = new QueryClient({
     defaultOptions: {
@@ -23,8 +19,14 @@ const createWrapper = () => {
 };
 
 describe("useCreatePost", () => {
+  const originalFetch = global.fetch;
+
   beforeEach(() => {
-    mockFetch.mockReset();
+    global.fetch = jest.fn();
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
   });
 
   it("creates a post successfully", async () => {
@@ -37,7 +39,7 @@ describe("useCreatePost", () => {
       updatedAt: new Date().toISOString(),
     };
 
-    mockFetch.mockResolvedValueOnce({
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve(mockPost),
     });
@@ -62,7 +64,7 @@ describe("useCreatePost", () => {
   });
 
   it("handles error when creating post fails", async () => {
-    mockFetch.mockResolvedValueOnce({
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
       ok: false,
       status: 500,
       json: () => Promise.resolve({ message: "Server error" }),
