@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const nextJest = require("next/jest");
 
 const createJestConfig = nextJest({
@@ -17,6 +18,7 @@ const customJestConfig = {
     "lib/**/*.{js,jsx,ts,tsx}",
     "!**/*.d.ts",
   ],
+  passWithNoTests: true,
 };
 
 module.exports = createJestConfig(customJestConfig);
